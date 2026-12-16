@@ -1,0 +1,1 @@
+import{s as r}from"./lib.C5ou_5sC.js";document.addEventListener("toggle",t=>{const e=t.target;!(e instanceof HTMLDetailsElement)||!e.matches(".accordion")||!e.open||requestAnimationFrame(()=>requestAnimationFrame(()=>r(e.querySelector("summary")||e)))},!0);

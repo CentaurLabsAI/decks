@@ -1,0 +1,57 @@
+# Сгенерировано scripts/gen-redirects.mjs из src/data/redirects.json. Руками не править.
+# Порядок: 1) /index.php, 2) 301 старых адресов на абсолютный https://tu.by/... (срабатывает на любой схеме и хосте одним ответом), 3) http и www на https://tu.by, 4) 410. Точные правила стоят раньше regex.
+# Каждый запрос получает не больше одного 301: http://www.tu.by/audit-saita/ -> https://tu.by/seo-audit/, http://www.tu.by/x -> https://tu.by/x.
+# Если хостинг (панель, LiteSpeed, CDN) уже делает https и www сам, после выкладки проверить, что нет двойного редиректа (curl -sI http://www.tu.by/x).
+ErrorDocument 404 /404.html
+ErrorDocument 410 /410.html
+RewriteEngine On
+
+# 1) /index.php -> / (только прямой запрос, не внутренний DirectoryIndex)
+RewriteCond %{THE_REQUEST} ^[A-Z]+\s/index\.php[\s?]
+RewriteRule ^index\.php$ https://tu.by/ [R=301,L]
+
+# 2) 301 старых адресов, цель абсолютная: один ответ на любой схеме и хосте
+RewriteRule ^alexey-dubrovskiy-ai-ghost2/?$ https://tu.by/alexey-dubrovskiy-ai-ghost/ [R=301,L]
+RewriteRule ^uslugi/?$ https://tu.by/ [R=301,L]
+RewriteRule ^onlajn-kurs-po-nejrosetyam/?$ https://tu.by/ai-main/ [R=301,L]
+RewriteRule ^o-studii/?$ https://tu.by/o-nas/ [R=301,L]
+RewriteRule ^audit-saita/?$ https://tu.by/seo-audit/ [R=301,L]
+RewriteRule ^seo-prodvizhenie-saita/?$ https://tu.by/seo-prodvizhenie/ [R=301,L]
+RewriteRule ^razrabotka-saita/?$ https://tu.by/ [R=301,L]
+RewriteRule ^portfolio/?$ https://tu.by/ [R=301,L]
+RewriteRule ^onlajn-brif/?$ https://tu.by/ [R=301,L]
+RewriteRule ^politika-obrabotki-dannyh/?$ https://tu.by/privacy-policy/ [R=301,L]
+RewriteRule ^207907-2/?$ https://tu.by/ai-main/ [R=301,L]
+RewriteRule ^207911-2/?$ https://tu.by/ai-module-1/ [R=301,L]
+RewriteRule ^207915-2/?$ https://tu.by/ai-module-2/ [R=301,L]
+RewriteRule ^207917-2/?$ https://tu.by/ai-module-3/ [R=301,L]
+RewriteRule ^ai-module-6-2/?$ https://tu.by/ai-module-6/ [R=301,L]
+RewriteRule ^208303-2/?$ https://tu.by/alexey-dubrovskiy-ai-ghost/ [R=301,L]
+RewriteRule ^alexey-dubrovskiy-ai-ghost33/?$ https://tu.by/alexey-dubrovskiy-ai-ghost/ [R=301,L]
+RewriteRule ^budushhee-seo-5-izmenenij-k-kotorym-dolzhny-podgotovitsya-nebolshie-biznesy-k-2026-godu/?$ https://tu.by/blog/ [R=301,L]
+RewriteRule ^obnovlenie-algoritma-google-2025-haos-v-seo-mire-sdvig-v-storonu-ii-i-metrik-kachestva/?$ https://tu.by/blog/ [R=301,L]
+RewriteRule ^seo-speczialist-uvolen-posle-togo-kak-ceo-postavil-stavku-na-ii-poisk-trafik-upal-na-70/?$ https://tu.by/blog/ [R=301,L]
+RewriteRule ^mikrorazmetka-schema-org-dlya-bloga/?$ https://tu.by/mikrorazmetka-schema-org-dlya-bloga-seo-geo/ [R=301,L]
+RewriteRule ^seo-prodvizhenie-saita/semanticheskoe-yadro/?$ https://tu.by/semanticheskoe-yadro/ [R=301,L]
+RewriteRule ^portfolio/(.*)$ https://tu.by/ [R=301,L]
+RewriteRule ^audit-saita/(.*)$ https://tu.by/seo-audit/ [R=301,L]
+RewriteRule ^razrabotka-saita/(.*)$ https://tu.by/ [R=301,L]
+RewriteRule ^seo-prodvizhenie-saita/(.*)$ https://tu.by/seo-prodvizhenie/ [R=301,L]
+
+# 3) http -> https и www -> без www одним ответом (за прокси схема берётся из X-Forwarded-Proto)
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+RewriteRule ^ https://tu.by%{REQUEST_URI} [R=301,L]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://tu.by%{REQUEST_URI} [R=301,L]
+
+# 410 Gone (страница 410.html)
+RewriteRule ^posts-search/?$ - [G,L]
+RewriteRule ^sozdanie-seo-dashbordov/?$ - [G,L]
+RewriteRule ^author/admin/?$ - [G,L]
+RewriteRule ^author/evgeny/?$ - [G,L]
+RewriteRule ^author/nadin/?$ - [G,L]
+RewriteRule ^author/nastia/?$ - [G,L]
+RewriteRule ^category/uncategorized/?$ - [G,L]
+
+# 404 (ErrorDocument 404): /img/portfolio/semantic_core_Kotlov.by.png, /en/seo-services/, /img/main-bg.jpg отдельных правил не требуют, страниц по этим адресам нет.
