@@ -1,0 +1,59 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>tu.by: три направления дизайна</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/tokens.css">
+<style>
+body{background:var(--c-alt)}
+.top{padding:var(--sp-64) 0 var(--sp-48)}
+h1{font-size:clamp(36px,5vw,var(--fs-64));line-height:1;font-weight:500;letter-spacing:-.04em;color:var(--c-ink)}
+h1 span{color:var(--c-faint)}
+.lead{max-width:720px;font-size:var(--fs-18);margin-top:var(--sp-24)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-16)}
+.card{display:flex;flex-direction:column;background:#fff;border-radius:var(--r-16);overflow:hidden;transition:box-shadow var(--t-mid) var(--ease)}
+.card:hover{box-shadow:0 12px 40px rgba(0,0,0,.08)}
+.card img{width:100%;height:auto;border-bottom:1px solid var(--c-line)}
+.card div{padding:var(--sp-24);display:flex;flex-direction:column;gap:var(--sp-8);flex:1}
+.card .k{font-family:var(--f-mono);font-size:var(--fs-12);color:var(--c-accent)}
+.card h2{font-size:var(--fs-22);font-weight:500;color:var(--c-ink);letter-spacing:-.02em}
+.card p{font-size:var(--fs-14);color:var(--c-muted)}
+.card .go{margin-top:auto;padding-top:var(--sp-8);font-size:var(--fs-14);font-weight:500;color:var(--c-ink)}
+.sec{padding:var(--sp-64) 0 0}
+.sec h2{font-size:var(--fs-28);font-weight:500;letter-spacing:-.02em;color:var(--c-ink);margin-bottom:var(--sp-16)}
+.box{background:#fff;border-radius:var(--r-16);padding:var(--sp-32)}
+.box ul{list-style:none;display:grid;gap:var(--sp-12)}
+.box li{font-size:var(--fs-16)}
+.box li b{font-weight:500;color:var(--c-ink)}
+.box a{text-decoration:underline;text-decoration-color:var(--c-faint);text-underline-offset:3px}
+.box img{width:100%;height:auto;margin-top:var(--sp-16);border-radius:var(--r-8);border:1px solid var(--c-line)}
+.foot{padding:var(--sp-64) 0}
+@media (max-width:1023px){.grid{grid-template-columns:1fr}}
+@media (max-width:767px){.box{padding:var(--sp-16)}}
+</style></head><body>
+<div class="wrap">
+<section class="top">
+<h1>Три направления для tu.by <span>по образцам Нади</span></h1>
+<p class="lead">Каждый вариант показывает первый экран и два главных блока главной: «Услуги и цены» и «Результаты». Тексты, цены и цифры настоящие, с текущего сайта. Варианты отличаются композицией и шрифтом, палитра у всех одна. Открываются на компьютере и на телефоне.</p>
+</section>
+
+<div class="grid">
+<a class="card" href="dir-a/"><img src="assets/dir-a-thumb.jpg" alt="Первый экран варианта A" width="720" height="450"><div><span class="k">A · по Inflatable, Airform, Sybiosme</span><h2>Крупный шрифт</h2><p>Огромный заголовок прописными по центру, как у Inflatable. Мягкий серый фон Airform. Услуги длинным списком с ценой справа, результат крупной цифрой на тёмном.</p><span class="go">Открыть вариант A →</span></div></a>
+<a class="card" href="dir-b/"><img src="assets/dir-b-thumb.jpg" alt="Первый экран варианта B" width="720" height="450"><div><span class="k">B · по Herd, Weppy, Modulify</span><h2>Разделённый экран</h2><p>Заголовок слева, текст и кнопки справа, как у Herd. Под ними сразу график роста клиента: доказательство на первом экране. Услуги карточками с ценой сверху.</p><span class="go">Открыть вариант B →</span></div></a>
+<a class="card" href="dir-c/"><img src="assets/dir-c-thumb.jpg" alt="Первый экран варианта C" width="720" height="450"><div><span class="k">C · по RiACT, Content Architecture, Creator Startup</span><h2>Тёмный</h2><p>Тёмный первый экран с тонкой сеткой, моно-подписи, цены крупными плитками. Услуги на светлом списком в две колонки, результат тремя большими цифрами.</p><span class="go">Открыть вариант C →</span></div></a>
+</div>
+
+<section class="sec"><h2>Что взято из образцов</h2><div class="box"><ul>
+<li><b>Шрифт по Inflatable.</b> Там Object Sans. В вариантах стоит Onest: из бесплатных шрифтов с кириллицей он ближе всех. Сравнение ниже.</li>
+<li><b>Палитра по Airform.</b> Холодные серые: светлый фон, тёмно-серый текст, светло-серый для второй части заголовка. Красный tu.by остался единственным акцентом: кнопка, цены, линия графика. Так же устроены Weppy, Herd и Sybiosme.</li>
+<li><b>Общее у всех десяти образцов:</b> крупные заголовки без жирного начертания, плотный межбуквенный интервал, кнопки-таблетки, заголовок в два тона, много воздуха.</li>
+<li>Текущая версия для сравнения: <a href="../tu-by-b/">tu.by, версия B</a>.</li>
+</ul></div></section>
+
+<section class="sec"><h2>Шрифт: Object Sans и бесплатные замены</h2><div class="box">
+<p>Первая строка: Object Sans с Inflatable. Для сайта нужна платная лицензия, кириллица в нём есть. Onest во второй строке бесплатный, в вариантах стоит он. Последняя строка: Mulish, шрифт сайта сейчас.</p>
+<img src="assets/fonts-spec.png" alt="Сравнение шрифтов: Object Sans, Onest, Manrope, Golos Text, Inter Tight, Geologica, Unbounded, Mulish" width="1100" height="1040">
+</div></section>
+
+<p class="foot note">Прототипы для выбора направления, не рабочий сайт. 18.12.2026.</p>
+</div>
+</body></html>
