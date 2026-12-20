@@ -1,0 +1,1 @@
+import"./tabs.YHIUGvss.js";import"./flip.D7gKXD89.js";document.querySelectorAll("#modelToggles input[data-series]").forEach(e=>e.addEventListener("change",()=>{document.querySelector('polygon.series[data-series="'+e.dataset.series+'"]').toggleAttribute("hidden",!e.checked)}));
